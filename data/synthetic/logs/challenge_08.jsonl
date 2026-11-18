@@ -1,0 +1,2 @@
+{"type":"sample","boot_id":1,"uptime_ms":2324,"seq":1,"temp_c":25.83576,"humidity_pct":51.73102,"dht_status":"ok","accel_g":[0,0,1],"gyro_dps":[0,0,0],"mpu_status":"ok","free_heap_bytes":342160}
+{"type":"sample","boot_id":1,"uptime_ms":4326,"seq":2,"temp_c":25.87421,"humidity_pct":51.67334,"dht_status":"ok","accel_g":[0,0,1],"gyro_dps":[0,0,0],"mpu_status":"ok","free_heap_bytes":342196}

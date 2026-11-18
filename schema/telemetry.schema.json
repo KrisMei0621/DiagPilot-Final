@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/diagpilot/telemetry-v1.schema.json",
+  "title": "DiagPilot ESP32-S3 telemetry v1 (JSON Lines)",
+  "description": "One JSON object per line. Ground-truth fault labels and commands are intentionally absent.",
+  "oneOf": [
+    {
+      "title": "Sensor sample",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "sample"
+        },
+        "boot_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "temp_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "humidity_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accel_g": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gyro_dps": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dht_status": {
+          "enum": [
+            "ok",
+            "read_fail"
+          ]
+        },
+        "mpu_status": {
+          "enum": [
+            "ok",
+            "read_fail"
+          ]
+        },
+        "free_heap_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "type",
+        "boot_id",
+        "uptime_ms",
+        "seq",
+        "temp_c",
+        "humidity_pct",
+        "accel_g",
+        "gyro_dps",
+        "dht_status",
+        "mpu_status",
+        "free_heap_bytes"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dht_status": {
+                "const": "read_fail"
+              }
+            },
+            "required": [
+              "dht_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "temp_c": {
+                "type": "null"
+              },
+              "humidity_pct": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mpu_status": {
+                "const": "read_fail"
+              }
+            },
+            "required": [
+              "mpu_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "accel_g": {
+                "type": "null"
+              },
+              "gyro_dps": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Boot event",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "event"
+        },
+        "boot_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seq": {
+          "const": 0
+        },
+        "event": {
+          "const": "boot"
+        },
+        "reset_reason": {
+          "type": "string",
+          "enum": [
+            "POWERON",
+            "SW",
+            "PANIC",
+            "TASK_WDT",
+            "INT_WDT",
+            "WDT",
+            "BROWNOUT",
+            "DEEPSLEEP",
+            "UNKNOWN",
+            "OTHER"
+          ]
+        },
+        "sample_period_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "temp_alarm_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "boot_id",
+        "uptime_ms",
+        "seq",
+        "event",
+        "reset_reason",
+        "sample_period_ms",
+        "temp_alarm_c"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "Sensor error event",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "event"
+        },
+        "boot_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event": {
+          "const": "sensor_error"
+        },
+        "sensor": {
+          "enum": [
+            "dht",
+            "mpu"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "boot_id",
+        "uptime_ms",
+        "seq",
+        "event",
+        "sensor"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "Temperature alarm event",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "event"
+        },
+        "boot_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event": {
+          "const": "temp_alarm"
+        },
+        "temp_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "boot_id",
+        "uptime_ms",
+        "seq",
+        "event",
+        "temp_c"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiagPilot diagnosis (output of the baseline and both agents)",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["normal", "overheating", "sensor_fault", "unexpected_reset", "insufficient_evidence"]
+    },
+    "subtype": {
+      "type": ["string", "null"],
+      "enum": ["dropout", "stuck", null],
+      "description": "Only for sensor_fault."
+    },
+    "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+    "summary": { "type": "string", "maxLength": 500 },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "boot_id": { "type": "integer" },
+          "seq": { "type": "integer" },
+          "uptime_ms": { "type": "integer" },
+          "observation": { "type": "string", "maxLength": 300 }
+        },
+        "required": ["boot_id", "seq", "uptime_ms", "observation"],
+        "additionalProperties": false
+      },
+      "maxItems": 5
+    },
+    "next_checks": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 300 },
+      "maxItems": 5
+    }
+  },
+  "required": ["category", "subtype", "confidence", "summary", "evidence", "next_checks"],
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+case_id,file_name,fault_label,source,notes
+normal_01,normal_01.jsonl,normal,Wokwi synthetic controlled fault injection,Not an independent industrial measurement; keep out of agent prompt
+overheat_01,overheat_01.jsonl,overheat,Wokwi synthetic controlled fault injection,Not an independent industrial measurement; keep out of agent prompt
+stuck_01,stuck_01.jsonl,sensor_stuck,Wokwi synthetic controlled fault injection,Not an independent industrial measurement; keep out of agent prompt
+fail_01,fail_01.jsonl,sensor_read_failure,Wokwi synthetic controlled fault injection,Not an independent industrial measurement; keep out of agent prompt
+reset_01,reset_01.jsonl,software_reset,Wokwi synthetic controlled fault injection,Not an independent industrial measurement; keep out of agent prompt

@@ -1,0 +1,45 @@
+# Python bytecode and test/tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+credentials/
+secrets.*
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary/editor/OS files
+*.tmp
+*.temp
+*.swp
+*~
+*.log
+.DS_Store
+Thumbs.db
+
+# Historical evaluation artifacts and prior assignment package
+/outputs/
+/final_submission/
+/final_submission.zip
+*.zip
