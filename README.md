@@ -146,6 +146,28 @@ Each run prints a table and writes its output to `outputs/<data>/<method>/`:
 
 To use another model, set the `DIAGPILOT_MODEL` environment variable, for example `DIAGPILOT_MODEL=gpt-4.1-mini`.
 
+## Web app
+
+`streamlit_app.py` is a web page around the existing parser, tools and agents. No diagnosis logic is rewritten.
+
+1. Upload a `.jsonl` log and pick a method (Plan-and-Execute, ReAct or the rule baseline).
+2. Click **Diagnose**. The page shows the **Fault**, the **Evidence** (each cited record is checked against the log) and the **Recommended Actions**.
+3. Ask follow-up questions, e.g. "What caused this issue?" and then "What should I check next?". `diagpilot/followup.py` answers with the same log, the earlier diagnosis, all tool results so far and the earlier questions. It may call the read-only tools again. This memory lasts for the browser session; uploading a new log or diagnosing again clears it.
+
+**Run locally:**
+
+```
+streamlit run streamlit_app.py
+```
+
+Without an API key only the rule baseline is offered, and follow-up questions are disabled.
+
+**Deploy on Streamlit Community Cloud (public URL):**
+
+1. Push this repo to GitHub.
+2. On https://share.streamlit.io choose **Create app**, pick the repo, branch `main` and main file `streamlit_app.py`.
+3. Under **Advanced settings → Secrets** add `OPENAI_API_KEY = "sk-..."` (for Groq: `DIAGPILOT_PROVIDER = "groq"` and `GROQ_API_KEY = "..."`). Streamlit passes these to the app as environment variables, so `llm.make_client()` finds them.
+
 ## Project layout
 
 ```
@@ -161,8 +183,10 @@ diagpilot/agent_plan.py    method C
 diagpilot/llm.py           model settings, limits, prices, shared prompt rules
 diagpilot/evaluate.py      scoring, including checking that cited evidence exists
 diagpilot/labels.py        loads labels (maps the device team's names to our categories)
+diagpilot/followup.py      follow-up questions with in-session memory
+streamlit_app.py           the web app
 scripts/run_eval.py        runs one method on a set of cases
 scripts/generate_cases.py  regenerates data/synthetic (same files every time)
 docs/tuning_log.md         every change made after looking at results
-tests/                     27 tests
+tests/                     44 tests
 ```
