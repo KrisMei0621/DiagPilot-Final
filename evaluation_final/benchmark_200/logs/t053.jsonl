@@ -1,0 +1,11 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":1000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":1000,"seq":1,"temp_c":33.416,"humidity_pct":50.71,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":296855}
+{"type":"sample","boot_id":1,"uptime_ms":2000,"seq":2,"temp_c":33.202,"humidity_pct":50.11,"accel_g":[-0.0604,-0.2138,0.8836],"gyro_dps":[7.3336,-2.5787,-2.1526],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":251679}
+{"type":"sample","boot_id":1,"uptime_ms":3000,"seq":3,"temp_c":33.074,"humidity_pct":49.706,"accel_g":[-0.1279,-0.0086,0.9048],"gyro_dps":[-4.2315,-0.3312,-3.5388],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":302801}
+{"type":"sample","boot_id":1,"uptime_ms":4000,"seq":4,"temp_c":32.934,"humidity_pct":48.938,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":197185}
+{"type":"sample","boot_id":1,"uptime_ms":5000,"seq":5,"temp_c":32.774,"humidity_pct":49.601,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":191589}
+{"type":"sample","boot_id":1,"uptime_ms":6000,"seq":6,"temp_c":32.76,"humidity_pct":49.333,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":257338}
+{"type":"sample","boot_id":1,"uptime_ms":7000,"seq":7,"temp_c":32.73,"humidity_pct":48.855,"accel_g":[0.3311,0.2548,0.9944],"gyro_dps":[3.6663,-4.5001,3.8336],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":246378}
+{"type":"sample","boot_id":1,"uptime_ms":8000,"seq":8,"temp_c":32.659,"humidity_pct":47.974,"accel_g":[0.2935,-0.0058,1.2101],"gyro_dps":[-5.7708,4.9865,-7.8822],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":318006}
+{"type":"sample","boot_id":1,"uptime_ms":9000,"seq":9,"temp_c":32.471,"humidity_pct":48.59,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":280884}
+{"type":"sample","boot_id":1,"uptime_ms":10000,"seq":10,"temp_c":32.357,"humidity_pct":48.11,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":271947}

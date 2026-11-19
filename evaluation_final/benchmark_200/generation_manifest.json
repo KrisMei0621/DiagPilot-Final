@@ -1,0 +1,24 @@
+{
+  "task_count": 200,
+  "existing_task_count": 50,
+  "new_synthetic_task_count": 150,
+  "random_seed": 20261117,
+  "case_plan": {
+    "normal_noise": 25,
+    "overheat_low": 9,
+    "overheat_moderate": 8,
+    "overheat_severe": 8,
+    "stuck_duration_short": 7,
+    "stuck_duration_medium": 7,
+    "stuck_duration_long": 6,
+    "dropout_short": 8,
+    "dropout_moderate": 9,
+    "dropout_long": 8,
+    "reset_reason_variants": 20,
+    "low_sample_count": 15,
+    "multisensor_normal": 10,
+    "multisensor_dropout": 5,
+    "multisensor_overheat": 5
+  },
+  "hardware_experiment": false
+}
