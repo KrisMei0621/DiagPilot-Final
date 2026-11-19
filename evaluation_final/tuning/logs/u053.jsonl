@@ -1,0 +1,10 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":3000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":3000,"seq":1,"temp_c":31.437,"humidity_pct":41.65,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":259438}
+{"type":"sample","boot_id":1,"uptime_ms":6000,"seq":2,"temp_c":31.607,"humidity_pct":41.34,"accel_g":[-0.2728,-0.191,1.2048],"gyro_dps":[-1.4308,2.173,6.1967],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":249060}
+{"type":"sample","boot_id":1,"uptime_ms":9000,"seq":3,"temp_c":31.777,"humidity_pct":41.03,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":198688}
+{"type":"sample","boot_id":1,"uptime_ms":12000,"seq":4,"temp_c":31.777,"humidity_pct":41.03,"accel_g":[0.3434,0.1596,1.1274],"gyro_dps":[5.0082,-3.9485,2.4949],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":284790}
+{"type":"sample","boot_id":1,"uptime_ms":15000,"seq":5,"temp_c":31.777,"humidity_pct":41.03,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":299555}
+{"type":"sample","boot_id":1,"uptime_ms":18000,"seq":6,"temp_c":31.777,"humidity_pct":41.03,"accel_g":[0.2378,-0.2565,1.0196],"gyro_dps":[-2.6175,5.1298,-2.4755],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":230261}
+{"type":"sample","boot_id":1,"uptime_ms":21000,"seq":7,"temp_c":31.777,"humidity_pct":41.03,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":268809}
+{"type":"sample","boot_id":1,"uptime_ms":24000,"seq":8,"temp_c":31.777,"humidity_pct":41.03,"accel_g":[0.2652,-0.2526,1.2191],"gyro_dps":[3.908,2.8309,2.4393],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":197583}
+{"type":"sample","boot_id":1,"uptime_ms":27000,"seq":9,"temp_c":31.777,"humidity_pct":41.03,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":328594}

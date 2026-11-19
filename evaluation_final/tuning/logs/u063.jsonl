@@ -1,0 +1,13 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":1000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":1000,"seq":1,"temp_c":35.894,"humidity_pct":63.342,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":308094}
+{"type":"sample","boot_id":1,"uptime_ms":2000,"seq":2,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[-0.0048,-0.1625,0.9338],"gyro_dps":[0.8646,4.1901,1.4301],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":227500}
+{"type":"sample","boot_id":1,"uptime_ms":3000,"seq":3,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":274864}
+{"type":"sample","boot_id":1,"uptime_ms":4000,"seq":4,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.2703,-0.0926,1.2299],"gyro_dps":[7.7065,-5.7546,1.3166],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":271575}
+{"type":"sample","boot_id":1,"uptime_ms":5000,"seq":5,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":285935}
+{"type":"sample","boot_id":1,"uptime_ms":6000,"seq":6,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.0544,-0.2253,1.1352],"gyro_dps":[-2.9146,-0.6672,7.3083],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":304340}
+{"type":"sample","boot_id":1,"uptime_ms":7000,"seq":7,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":281855}
+{"type":"sample","boot_id":1,"uptime_ms":8000,"seq":8,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.0441,0.3138,1.0927],"gyro_dps":[-2.2029,7.1904,2.1443],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":327405}
+{"type":"sample","boot_id":1,"uptime_ms":9000,"seq":9,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":230844}
+{"type":"sample","boot_id":1,"uptime_ms":10000,"seq":10,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[-0.0978,0.0734,0.9001],"gyro_dps":[7.5079,-4.0925,7.5662],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":201876}
+{"type":"sample","boot_id":1,"uptime_ms":11000,"seq":11,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":295229}
+{"type":"sample","boot_id":1,"uptime_ms":12000,"seq":12,"temp_c":36.064,"humidity_pct":63.032,"accel_g":[-0.3431,0.0372,0.8529],"gyro_dps":[0.1194,-6.1094,5.3894],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":213930}

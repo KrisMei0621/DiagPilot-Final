@@ -1,0 +1,21 @@
+task_id,category,subtype,acceptable,provenance,case_type
+o01,sensor_fault,stuck,[],out_of_rule,temp_only_freeze
+o02,sensor_fault,stuck,[],out_of_rule,temp_only_freeze
+o03,sensor_fault,stuck,[],out_of_rule,temp_only_freeze
+o04,sensor_fault,stuck,[],out_of_rule,temp_only_freeze
+o05,sensor_fault,stuck,[],out_of_rule,humidity_only_freeze
+o06,sensor_fault,stuck,[],out_of_rule,humidity_only_freeze
+o07,sensor_fault,stuck,[],out_of_rule,humidity_only_freeze
+o08,sensor_fault,stuck,[],out_of_rule,humidity_only_freeze
+o09,sensor_fault,dropout,[],out_of_rule,mpu_dropout
+o10,sensor_fault,dropout,[],out_of_rule,mpu_dropout
+o11,sensor_fault,dropout,[],out_of_rule,mpu_dropout
+o12,sensor_fault,dropout,[],out_of_rule,mpu_dropout
+o13,sensor_fault,dropout,[],out_of_rule,intermittent_dropout
+o14,sensor_fault,dropout,[],out_of_rule,intermittent_dropout
+o15,sensor_fault,dropout,[],out_of_rule,intermittent_dropout
+o16,sensor_fault,dropout,[],out_of_rule,intermittent_dropout
+o17,normal,,"[[""insufficient_evidence"", null]]",out_of_rule,double_glitch
+o18,normal,,"[[""insufficient_evidence"", null]]",out_of_rule,double_glitch
+o19,normal,,"[[""insufficient_evidence"", null]]",out_of_rule,double_glitch
+o20,normal,,"[[""insufficient_evidence"", null]]",out_of_rule,double_glitch

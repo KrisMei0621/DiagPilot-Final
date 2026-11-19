@@ -1,0 +1,3 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":5000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":5000,"seq":1,"temp_c":28.884,"humidity_pct":49.666,"accel_g":[0.1524,-0.0722,1.0145],"gyro_dps":[-4.3449,2.063,-0.3303],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":185743}
+{"type":"sample","boot_id":1,"uptime_ms":10000,"seq":2,"temp_c":28.923,"humidity_pct":49.577,"accel_g":[0.1155,-0.2039,1.0381],"gyro_dps":[-3.8942,0.3409,-6.2079],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":204018}

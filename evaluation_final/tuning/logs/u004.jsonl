@@ -1,0 +1,12 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":1000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":1000,"seq":1,"temp_c":24.471,"humidity_pct":29.075,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":218962}
+{"type":"sample","boot_id":1,"uptime_ms":2000,"seq":2,"temp_c":24.578,"humidity_pct":28.106,"accel_g":[0.1232,0.3122,0.953],"gyro_dps":[0.5856,0.2365,-0.0862],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":270733}
+{"type":"sample","boot_id":1,"uptime_ms":3000,"seq":3,"temp_c":24.616,"humidity_pct":28.206,"accel_g":[0.1317,-0.0523,0.7862],"gyro_dps":[7.0136,2.151,4.8261],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":206952}
+{"type":"sample","boot_id":1,"uptime_ms":4000,"seq":4,"temp_c":24.545,"humidity_pct":27.961,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":254324}
+{"type":"sample","boot_id":1,"uptime_ms":5000,"seq":5,"temp_c":24.638,"humidity_pct":27.502,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":273906}
+{"type":"sample","boot_id":1,"uptime_ms":6000,"seq":6,"temp_c":24.773,"humidity_pct":27.481,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":255217}
+{"type":"sample","boot_id":1,"uptime_ms":7000,"seq":7,"temp_c":24.745,"humidity_pct":27.368,"accel_g":[0.1467,0.3067,1.2346],"gyro_dps":[-3.8097,-5.1017,6.916],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":264955}
+{"type":"sample","boot_id":1,"uptime_ms":8000,"seq":8,"temp_c":24.658,"humidity_pct":27.296,"accel_g":[-0.038,0.1205,0.8853],"gyro_dps":[4.8589,7.912,-7.4088],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":189832}
+{"type":"sample","boot_id":1,"uptime_ms":9000,"seq":9,"temp_c":24.641,"humidity_pct":26.604,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":234664}
+{"type":"sample","boot_id":1,"uptime_ms":10000,"seq":10,"temp_c":24.544,"humidity_pct":26.567,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":302192}
+{"type":"sample","boot_id":1,"uptime_ms":11000,"seq":11,"temp_c":24.732,"humidity_pct":27.196,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":298292}

@@ -1,0 +1,2 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":2000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":2000,"seq":1,"temp_c":31.089,"humidity_pct":62.676,"accel_g":[-0.3414,0.184,1.2378],"gyro_dps":[-1.3132,1.5603,-6.5198],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":338556}

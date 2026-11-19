@@ -1,0 +1,10 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":1000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":1000,"seq":1,"temp_c":35.043,"humidity_pct":65.257,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":331157}
+{"type":"sample","boot_id":1,"uptime_ms":2000,"seq":2,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[-0.2597,-0.0239,1.0597],"gyro_dps":[-3.2004,-6.9034,4.0109],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":274338}
+{"type":"sample","boot_id":1,"uptime_ms":3000,"seq":3,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":299649}
+{"type":"sample","boot_id":1,"uptime_ms":4000,"seq":4,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[0.0139,-0.2486,1.0987],"gyro_dps":[3.454,3.7759,-7.4898],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":220400}
+{"type":"sample","boot_id":1,"uptime_ms":5000,"seq":5,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":323943}
+{"type":"sample","boot_id":1,"uptime_ms":6000,"seq":6,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[-0.2754,-0.3006,0.832],"gyro_dps":[0.5097,5.3295,-5.2942],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":230530}
+{"type":"sample","boot_id":1,"uptime_ms":7000,"seq":7,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":286416}
+{"type":"sample","boot_id":1,"uptime_ms":8000,"seq":8,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[0.1855,-0.052,0.919],"gyro_dps":[-6.0277,-4.1148,7.548],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":215665}
+{"type":"sample","boot_id":1,"uptime_ms":9000,"seq":9,"temp_c":35.213,"humidity_pct":64.947,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":209034}
