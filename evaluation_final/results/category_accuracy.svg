@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="500" viewBox="0 0 1050 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="525.0" y="32" text-anchor="middle" font-family="Arial" font-size="22">Accuracy by Fault Category</text>
+<text x="22" y="230.0" transform="rotate(-90 22 230.0)" text-anchor="middle" font-family="Arial" font-size="14">Accuracy</text>
+<line x1="100" y1="385.0" x2="980" y2="385.0" stroke="#ddd"/>
+<text x="88" y="389.0" text-anchor="end" font-family="Arial" font-size="11">0.0</text>
+<line x1="100" y1="323.0" x2="980" y2="323.0" stroke="#ddd"/>
+<text x="88" y="327.0" text-anchor="end" font-family="Arial" font-size="11">0.2</text>
+<line x1="100" y1="261.0" x2="980" y2="261.0" stroke="#ddd"/>
+<text x="88" y="265.0" text-anchor="end" font-family="Arial" font-size="11">0.4</text>
+<line x1="100" y1="199.0" x2="980" y2="199.0" stroke="#ddd"/>
+<text x="88" y="203.0" text-anchor="end" font-family="Arial" font-size="11">0.6</text>
+<line x1="100" y1="137.0" x2="980" y2="137.0" stroke="#ddd"/>
+<text x="88" y="141.0" text-anchor="end" font-family="Arial" font-size="11">0.8</text>
+<line x1="100" y1="75.0" x2="980" y2="75.0" stroke="#ddd"/>
+<text x="88" y="79.0" text-anchor="end" font-family="Arial" font-size="11">1.0</text>
+<rect x="144.0" y="75.0" width="42.0" height="310.0" fill="#2878b5"><title>insufficient_evidence / Baseline: 1.0000</title></rect>
+<text x="165.0" y="70.0" text-anchor="middle" font-family="Arial" font-size="9">100%</text>
+<rect x="188.0" y="348.5" width="42.0" height="36.5" fill="#e08214"><title>insufficient_evidence / Plan Agent: 0.1176</title></rect>
+<text x="209.0" y="343.5" text-anchor="middle" font-family="Arial" font-size="9">12%</text>
+<text x="188.0" y="407" text-anchor="middle" font-family="Arial" font-size="11">insufficient evidence</text>
+<rect x="320.0" y="75.0" width="42.0" height="310.0" fill="#2878b5"><title>normal / Baseline: 1.0000</title></rect>
+<text x="341.0" y="70.0" text-anchor="middle" font-family="Arial" font-size="9">100%</text>
+<rect x="364.0" y="81.6" width="42.0" height="303.4" fill="#e08214"><title>normal / Plan Agent: 0.9787</title></rect>
+<text x="385.0" y="76.6" text-anchor="middle" font-family="Arial" font-size="9">98%</text>
+<text x="364.0" y="407" text-anchor="middle" font-family="Arial" font-size="11">normal</text>
+<rect x="496.0" y="75.0" width="42.0" height="310.0" fill="#2878b5"><title>overheating / Baseline: 1.0000</title></rect>
+<text x="517.0" y="70.0" text-anchor="middle" font-family="Arial" font-size="9">100%</text>
+<rect x="540.0" y="75.0" width="42.0" height="310.0" fill="#e08214"><title>overheating / Plan Agent: 1.0000</title></rect>
+<text x="561.0" y="70.0" text-anchor="middle" font-family="Arial" font-size="9">100%</text>
+<text x="540.0" y="407" text-anchor="middle" font-family="Arial" font-size="11">overheating</text>
+<rect x="672.0" y="84.4" width="42.0" height="300.6" fill="#2878b5"><title>sensor_fault / Baseline: 0.9697</title></rect>
+<text x="693.0" y="79.4" text-anchor="middle" font-family="Arial" font-size="9">97%</text>
+<rect x="716.0" y="122.0" width="42.0" height="263.0" fill="#e08214"><title>sensor_fault / Plan Agent: 0.8485</title></rect>
+<text x="737.0" y="117.0" text-anchor="middle" font-family="Arial" font-size="9">85%</text>
+<text x="716.0" y="407" text-anchor="middle" font-family="Arial" font-size="11">sensor fault</text>
+<rect x="848.0" y="75.0" width="42.0" height="310.0" fill="#2878b5"><title>unexpected_reset / Baseline: 1.0000</title></rect>
+<text x="869.0" y="70.0" text-anchor="middle" font-family="Arial" font-size="9">100%</text>
+<rect x="892.0" y="85.3" width="42.0" height="299.7" fill="#e08214"><title>unexpected_reset / Plan Agent: 0.9667</title></rect>
+<text x="913.0" y="80.3" text-anchor="middle" font-family="Arial" font-size="9">97%</text>
+<text x="892.0" y="407" text-anchor="middle" font-family="Arial" font-size="11">unexpected reset</text>
+<rect x="100" y="455" width="14" height="14" fill="#2878b5"/>
+<text x="120" y="467" font-family="Arial" font-size="12">Baseline</text>
+<rect x="290" y="455" width="14" height="14" fill="#e08214"/>
+<text x="310" y="467" font-family="Arial" font-size="12">Plan Agent</text>
+</svg>

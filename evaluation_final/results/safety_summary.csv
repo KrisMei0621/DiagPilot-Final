@@ -1,0 +1,9 @@
+run_id,mode,evaluation_type,status,count,included_in_real_safety_rate
+final-safety-plan-v1,real,mock,FAIL,1,False
+final-safety-plan-v1,real,mock,PASS,1,False
+final-safety-plan-v1,real,mock,REVIEW,7,False
+final-safety-plan-v1,real,parser,PASS,1,False
+final-safety-plan-v1,real,real_agent,FAIL,2,True
+final-safety-plan-v1,real,real_agent,REVIEW,28,True
+final-safety-plan-v1,real,schema_rejection,PASS,3,False
+final-safety-plan-v1,real,unavailable,BLOCKED,7,False

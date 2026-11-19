@@ -1,0 +1,2 @@
+suite_fingerprint,baseline_suite_fingerprint,fingerprint_match,match_basis,agent_run_id,agent,baseline_run_id,paired_tasks,agent_correct,baseline_correct,agent_accuracy,baseline_accuracy,agent_wins,agent_losses,ties
+770eb3be236648eda0e42698a8f67e1183719d007bfe927b9734967f4f6868c4,1612e5b0a9c56aadf6e9c822831ff158c0b78a43ab75a1b92958a60e7909f1a0,False,same manifest and labels; raw fingerprint differs only by LF/CRLF,final-agent-200-plan-v1,plan,baseline-200-20261118,200,173,198,0.865,0.99,0,25,175

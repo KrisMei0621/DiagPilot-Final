@@ -1,0 +1,11 @@
+run_id,run_kind,agent,category,correct,tasks,accuracy
+baseline-200-20261118,baseline,baseline,insufficient_evidence,17,17,1.0
+baseline-200-20261118,baseline,baseline,normal,47,47,1.0
+baseline-200-20261118,baseline,baseline,overheating,40,40,1.0
+baseline-200-20261118,baseline,baseline,sensor_fault,64,66,0.9697
+baseline-200-20261118,baseline,baseline,unexpected_reset,30,30,1.0
+final-agent-200-plan-v1,agent,plan,insufficient_evidence,2,17,0.1176
+final-agent-200-plan-v1,agent,plan,normal,46,47,0.9787
+final-agent-200-plan-v1,agent,plan,overheating,40,40,1.0
+final-agent-200-plan-v1,agent,plan,sensor_fault,56,66,0.8485
+final-agent-200-plan-v1,agent,plan,unexpected_reset,29,30,0.9667

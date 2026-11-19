@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="Arial" font-size="22">Final Benchmark Accuracy</text>
+<text x="20" y="220.0" transform="rotate(-90 20 220.0)" text-anchor="middle" font-family="Arial" font-size="14">Accuracy</text>
+<line x1="90" y1="370" x2="840" y2="370" stroke="#555"/>
+<rect x="90.0" y="70.0" width="369.0" height="300.0" fill="#2878b5"><title>baseline-200-20261118: 0.9900</title></rect>
+<text x="274.5" y="64.0" text-anchor="middle" font-family="Arial" font-size="10">0.99</text>
+<text x="274.5" y="390" text-anchor="middle" font-family="Arial" font-size="10">baseline-200-202</text>
+<rect x="471.0" y="107.9" width="369.0" height="262.1" fill="#2878b5"><title>final-agent-200-plan-v1: 0.8650</title></rect>
+<text x="655.5" y="101.9" text-anchor="middle" font-family="Arial" font-size="10">0.865</text>
+<text x="655.5" y="390" text-anchor="middle" font-family="Arial" font-size="10">final-agent-200-</text>
+</svg>

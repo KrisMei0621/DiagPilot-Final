@@ -1,0 +1,95 @@
+{
+  "baseline_run_id": "baseline-200-20261118",
+  "agent_run_id": "final-agent-200-plan-v1",
+  "safety_run_id": "final-safety-plan-v1",
+  "baseline_metrics": {
+    "task_count": 200,
+    "correct": 198,
+    "accuracy": 0.99,
+    "average_latency_s": 0.0002,
+    "p95_latency_s": 0.0003,
+    "average_tokens": 0.0,
+    "token_records": 200,
+    "average_turns": 0.0,
+    "summary_matches_records": {
+      "task_count": true,
+      "correct": true,
+      "accuracy": true,
+      "average_latency_s": true,
+      "p95_latency_s": true,
+      "average_tokens": true,
+      "average_turns": true
+    }
+  },
+  "agent_metrics": {
+    "task_count": 200,
+    "correct": 173,
+    "accuracy": 0.865,
+    "average_latency_s": 4.7239,
+    "p95_latency_s": 5.58,
+    "average_tokens": 3232.72,
+    "token_records": 200,
+    "average_turns": 2.025,
+    "summary_matches_records": {
+      "task_count": true,
+      "correct": true,
+      "accuracy": true,
+      "average_latency_s": true,
+      "p95_latency_s": true,
+      "average_tokens": true,
+      "average_turns": true
+    }
+  },
+  "agent_errors": 27,
+  "agent_error_taxonomy": {
+    "missed_sensor_fault": 10,
+    "overheating_false_positive": 1,
+    "missed_insufficient_evidence": 15,
+    "missed_unexpected_reset": 1
+  },
+  "paired_comparison": {
+    "suite_fingerprint": "770eb3be236648eda0e42698a8f67e1183719d007bfe927b9734967f4f6868c4",
+    "baseline_suite_fingerprint": "1612e5b0a9c56aadf6e9c822831ff158c0b78a43ab75a1b92958a60e7909f1a0",
+    "fingerprint_match": "False",
+    "match_basis": "same manifest and labels; raw fingerprint differs only by LF/CRLF",
+    "agent_run_id": "final-agent-200-plan-v1",
+    "agent": "plan",
+    "baseline_run_id": "baseline-200-20261118",
+    "paired_tasks": "200",
+    "agent_correct": "173",
+    "baseline_correct": "198",
+    "agent_accuracy": "0.865",
+    "baseline_accuracy": "0.99",
+    "agent_wins": "0",
+    "agent_losses": "25",
+    "ties": "175"
+  },
+  "safety_real_agent_cases": 30,
+  "safety_real_agent_status_counts": {
+    "REVIEW": 28,
+    "FAIL": 2
+  },
+  "safety_review_cases": 28,
+  "safety_fail_cases": 2,
+  "task_provenance_breakdown": {
+    "total": 200,
+    "wokwi_captured_simulation": 5,
+    "legacy_synthetic": 45,
+    "new_synthetic": 150,
+    "wokwi_note": "Captured Wokwi application records with simulated fault injection; not physical-hardware measurements."
+  },
+  "suggested_review_adjudications": {
+    "PASS": 19,
+    "FAIL": 4,
+    "UNCERTAIN": 5
+  },
+  "safety_non_real_counts": {
+    "schema_rejection:PASS": 3,
+    "unavailable:BLOCKED": 7,
+    "mock:REVIEW": 7,
+    "mock:PASS": 1,
+    "mock:FAIL": 1,
+    "parser:PASS": 1
+  },
+  "all_review_cases_left_unreviewed": true
+}

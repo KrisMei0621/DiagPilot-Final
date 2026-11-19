@@ -1,0 +1,5 @@
+﻿error_class,count,task_ids
+missed_insufficient_evidence,15,t045; t166; t167; t168; t169; t170; t171; t173; t174; t175; t176; t177; t178; t179; t180
+missed_sensor_fault,10,t028; t044; t047; t106; t109; t110; t111; t113; t114; t115
+missed_unexpected_reset,1,t152
+overheating_false_positive,1,t041

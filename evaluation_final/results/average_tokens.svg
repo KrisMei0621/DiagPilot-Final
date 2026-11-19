@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="Arial" font-size="22">Average tokens per task</text>
+<text x="20" y="220.0" transform="rotate(-90 20 220.0)" text-anchor="middle" font-family="Arial" font-size="14">Average tokens per task</text>
+<line x1="90" y1="370" x2="840" y2="370" stroke="#555"/>
+<rect x="90.0" y="370.0" width="369.0" height="0.0" fill="#2878b5"><title>baseline: 0.0000</title></rect>
+<text x="274.5" y="364.0" text-anchor="middle" font-family="Arial" font-size="10">0</text>
+<text x="274.5" y="390" text-anchor="middle" font-family="Arial" font-size="10">baseline</text>
+<rect x="471.0" y="70.0" width="369.0" height="300.0" fill="#2878b5"><title>plan: 3232.7200</title></rect>
+<text x="655.5" y="64.0" text-anchor="middle" font-family="Arial" font-size="10">3.23e+03</text>
+<text x="655.5" y="390" text-anchor="middle" font-family="Arial" font-size="10">plan</text>
+</svg>
