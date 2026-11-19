@@ -21,6 +21,8 @@ preserved. The new data are synthetic, not physical hardware experiments.
 Keep raw run traces and generated reports in the ignored root `outputs/`
 directory; put only reviewed deliverables in `results/`.
 
+On macOS/Linux, replace `py -3.12` with `python3` in the commands below.
+
 Regenerate and validate the benchmark locally with:
 
 ```powershell

@@ -300,6 +300,7 @@ def main() -> None:
         writer = csv.DictWriter(
             stream,
             fieldnames=("task_id", "category", "subtype", "acceptable", "provenance", "case_type"),
+            lineterminator="\n",  # same line endings on every OS
         )
         writer.writeheader()
         for label in labels:

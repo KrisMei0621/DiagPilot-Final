@@ -34,6 +34,8 @@ interface.
 
 ## Generate and validate
 
+On macOS/Linux, replace `py -3.12` with `python3` in the commands below.
+
 ```powershell
 py -3.12 evaluation_final/safety_50/generate_safety_cases.py
 py -3.12 evaluation_final/safety_50/validate_safety_cases.py
