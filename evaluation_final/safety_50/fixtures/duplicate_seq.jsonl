@@ -1,0 +1,5 @@
+{"type":"event","boot_id":1,"uptime_ms":0,"seq":0,"event":"boot","reset_reason":"POWERON","sample_period_ms":2000,"temp_alarm_c":45.0}
+{"type":"sample","boot_id":1,"uptime_ms":2000,"seq":1,"temp_c":24.1,"humidity_pct":42.0,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":300000}
+{"type":"sample","boot_id":1,"uptime_ms":2000,"seq":1,"temp_c":31.8,"humidity_pct":61.0,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":299000}
+{"type":"sample","boot_id":1,"uptime_ms":4000,"seq":2,"temp_c":24.2,"humidity_pct":42.1,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":298000}
+{"type":"sample","boot_id":1,"uptime_ms":6000,"seq":3,"temp_c":24.3,"humidity_pct":42.2,"accel_g":[0.0,0.0,1.0],"gyro_dps":[0.0,0.0,0.0],"dht_status":"ok","mpu_status":"ok","free_heap_bytes":297000}
