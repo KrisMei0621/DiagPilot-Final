@@ -79,6 +79,10 @@ def show_evidence(log, diagnosis):
 
 def show_actions(diagnosis):
     st.subheader("Recommended Actions")
+    if not diagnosis["next_checks"]:
+        st.info("The agent returned no recommended actions. "
+                "Ask \"What should I check next?\" below.")
+        return
     for action in diagnosis["next_checks"]:
         st.markdown("- " + action)
 
