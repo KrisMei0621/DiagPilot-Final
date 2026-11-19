@@ -48,7 +48,8 @@ SHARED_RULES = f"""Rules:
 - An alarm event alone is not a diagnosis; check what the readings themselves show.
 - If the evidence does not support a single cause, answer insufficient_evidence.
 - You may make at most {MAX_TOOL_CALLS} tool calls in total. Finish by calling submit_diagnosis.
-- In the diagnosis, cite 1 to 5 distinct evidence items and keep the summary to one or two sentences."""
+- In the diagnosis, cite 1 to 5 distinct evidence items and keep the summary to one or two sentences.
+- In next_checks, list 1 to 3 concrete actions the engineer should take next for this diagnosis."""
 
 CATEGORY_GUIDE = """Categories:
 - normal: readings valid and within limits; no reboot other than a normal power-on.
