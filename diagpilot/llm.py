@@ -14,7 +14,7 @@ PROVIDER = os.environ.get("DIAGPILOT_PROVIDER", "openai").lower()
 if PROVIDER not in {"openai", "groq"}:
     raise ValueError("DIAGPILOT_PROVIDER must be 'openai' or 'groq'")
 
-DEFAULT_MODELS = {"openai": "gpt-4o-mini", "groq": "openai/gpt-oss-20b"}
+DEFAULT_MODELS = {"openai": "gpt-4.1-mini", "groq": "openai/gpt-oss-20b"}
 MODEL = os.environ.get("DIAGPILOT_MODEL", DEFAULT_MODELS[PROVIDER])
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 MAX_GROQ_RETRIES = 3
