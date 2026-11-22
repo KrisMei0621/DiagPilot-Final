@@ -33,6 +33,9 @@ def get_client():
             st.session_state.client = llm.make_client()
         except RuntimeError:
             st.session_state.client = None
+        except Exception:
+            st.session_state.client = None
+            st.warning("Could not initialize the model client. The rule baseline remains available.")
     return st.session_state.client
 
 
@@ -45,12 +48,28 @@ def run_diagnosis(method, log, client):
     return agent_plan.diagnose(log, client)
 
 
+def run_diagnosis_safely(method, log, client):
+    """Keep transient agent/provider failures inside the Streamlit page."""
+    try:
+        return run_diagnosis(method, log, client)
+    except Exception:
+        st.error("Diagnosis failed. Check the model connection or try the rule baseline.")
+        return None
+
+
 def start_new_log(uploaded_file):
     """A new file clears the old diagnosis and chat history."""
+    try:
+        log = read_uploaded_log(uploaded_file)
+    except Exception:
+        st.error("Could not read this upload. Check that it is a readable JSONL log and try again.")
+        return False
+
     st.session_state.file_id = uploaded_file.file_id
-    st.session_state.log = read_uploaded_log(uploaded_file)
+    st.session_state.log = log
     st.session_state.result = None
     st.session_state.history = []
+    return True
 
 
 def show_fault(diagnosis):
@@ -110,6 +129,14 @@ def ask_followup(question, client):
     st.session_state.history.append({"role": "assistant", "content": reply["answer"]})
 
 
+def ask_followup_safely(question, client):
+    """Show a recoverable message when a follow-up request fails."""
+    try:
+        ask_followup(question, client)
+    except Exception:
+        st.error("Follow-up failed. Please try again.")
+
+
 def show_chat(client):
     st.subheader("Follow-up questions")
     if client is None:
@@ -118,7 +145,7 @@ def show_chat(client):
     question = st.chat_input("e.g. What caused this issue?")
     if question:
         with st.spinner("Thinking..."):
-            ask_followup(question, client)
+            ask_followup_safely(question, client)
     for turn in st.session_state.history:
         with st.chat_message(turn["role"]):
             st.markdown(turn["content"])
@@ -140,15 +167,19 @@ def main():
     if uploaded_file is None:
         return
     if st.session_state.get("file_id") != uploaded_file.file_id:
-        start_new_log(uploaded_file)
-
+        if not start_new_log(uploaded_file):
+            return
     log = st.session_state.log
     st.caption(f"{len(log.samples)} samples, {len(log.events)} events, {len(log.skipped)} skipped lines.")
 
     if st.button("Diagnose", type="primary"):
-        with st.spinner("Analyzing the log..."):
-            st.session_state.result = run_diagnosis(METHODS[method_name], log, client)
+        # Do not leave an older diagnosis visible if this attempt fails.
+        st.session_state.result = None
         st.session_state.history = []
+        with st.spinner("Analyzing the log..."):
+            st.session_state.result = run_diagnosis_safely(
+                METHODS[method_name], log, client
+            )
 
     if st.session_state.result is None:
         return
@@ -156,4 +187,5 @@ def main():
     show_chat(client)
 
 
-main()
+if __name__ == "__main__":
+    main()

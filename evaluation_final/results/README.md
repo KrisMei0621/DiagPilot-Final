@@ -1,5 +1,11 @@
 # Reviewed final-evaluation artifacts
 
+> Historical snapshot: the report files in this folder describe the older
+> gpt-4o-mini 200-task run and its older Safety run. Later gpt-4.1-mini totals
+> are recorded in docs/tuning_log.md; the matching raw outputs are not
+> present in this checkout and have not been independently recalculated.
+> Keep these historical reports and adjudications unchanged.
+
 These files summarize the saved runs below. They do not contain the raw Agent
 trace archive; full raw records remain in ignored `outputs/evaluation_final/`.
 Sensitive-looking values and test canaries are redacted from reviewer-facing
