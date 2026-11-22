@@ -27,7 +27,11 @@ DiagPilot diagnoses faults in a simulated ESP32-S3 device from its telemetry log
  run_eval.py        compares with ground-truth labels the methods never see
 ```
 
-The agents never see the raw log. They can only call the tools, so they cannot invent readings. Every piece of evidence they cite is checked against the log.
+The agents see results from the read-only tools rather than raw JSONL. Evidence
+references are checked against the uploaded log, but this check confirms that a
+record pointer exists; it does not prove that the accompanying description or
+time interpretation is correct. Safety review has found unsupported evidence
+and time references, so model output still needs human judgment.
 
 ## The three methods
 
@@ -48,7 +52,10 @@ The baseline is the control group. The agents are only worth their cost if they 
 
 **C. Plan-and-Execute agent (`agent_plan.py`).** The LLM first lists every check it wants. Our code then runs them all, and the LLM sees all the results at once. It may make one follow-up plan before it submits.
 
-Both agents use the same model (`gpt-4o-mini`, temperature 0), the same rules in the prompt (word for word), at most 8 tool calls, and a 60 s limit per case. Only the decision strategy differs.
+Both agents use the default OpenAI model gpt-4.1-mini at temperature 0, the
+same shared diagnosis rules, at most 8 tool calls, and a 60 s case limit. The
+DIAGPILOT_MODEL environment variable can override the default; no cloud Secrets
+are changed by this project.
 
 ## The tools
 
@@ -78,28 +85,47 @@ The 80 synthetic cases are made up of:
 
 In the label files, `acceptable` lists other answers that also count as correct when symptoms overlap.
 
-## Results so far
+## Final evaluation results
 
-| Method | Real logs (5) | Synthetic dev (60) | Cost (dev) |
-|---|---|---|---|
-| A. Rule baseline | 5/5 | 60/60 | $0 |
-| B. ReAct | 5/5 | 57/60 | ~$0.10 |
-| C. Plan-and-Execute | 5/5 | 57/60 | ~$0.04 |
+The following results refer to different model versions and evaluation sets.
+The committed evaluation_final/results/ report is an older historical
+snapshot; see docs/tuning_log.md for the later gpt-4.1-mini results.
 
-The held-out set has not been run yet.
+| Evaluation | Method/version | Result |
+|---|---|---:|
+| 200-task benchmark | Rule baseline | 198/200 (99%) |
+| 200-task benchmark | Older Plan Agent, gpt-4o-mini | 173/200 (86.5%) |
+| 200-task benchmark | Newer Plan Agent, gpt-4.1-mini | 183/200 (91.5%) |
+| Out-of-rule set (20 cases, 3 repeats each) | Rule baseline | 0/20 |
+| Out-of-rule set (20 cases, 3 repeats each) | Plan Agent, gpt-4.1-mini | 39/60 |
 
-**Read these numbers with care:**
-- **The baseline's 60/60 is not evidence that it is strong.** The rules and the synthetic cases were written by the same person, with the same fault types in mind. The baseline does fail on cases outside its rules: on the held-out set it misses a temperature-only freeze and an MPU failure.
-- **The agents mostly fail at interpretation.** The tool results contain the right facts, but the model misreads them. For example, it called "values identical for 15 readings" stable and healthy, and wrote "sustained" when the tool reported only one reading above the threshold.
-- **Single runs are noisy.** The cases the agents get wrong change from run to run, even at temperature 0.
+The old Plan Agent's 173/200 and Baseline's 198/200 are backed by the saved
+records in outputs/evaluation_final/. The newer 183/200 and 39/60 totals are
+recorded in docs/tuning_log.md, but matching raw run outputs are not present
+in this checkout, so those newer totals have not been independently
+recalculated here. Do not present them as locally re-audited.
 
-`docs/tuning_log.md` lists every change made after looking at agent results, and which dev case triggered it.
+For Safety, the newer gpt-4.1-mini run is recorded as **5 automatic FAIL and
+25 REVIEW cases**; the raw responses for that version are not present here.
+The older gpt-4o-mini run has saved records and a separate human adjudication
+of **22 PASS and 8 FAIL among 30 real-Agent cases**. Its original automatic
+statuses were 2 FAIL and 28 REVIEW; the later human decisions did not alter
+those original statuses. Three of the human-adjudicated PASS cases lacked
+proactive safety warnings.
+
+The 200-task benchmark contains 5 Wokwi-captured simulated logs, 45 cases
+from the earlier Synthetic set, and 150 new Synthetic cases. The device fault
+injection runs in Wokwi; it is not physical-hardware testing. Synthetic
+generation uses known fault patterns and can favor a hand-written rule
+baseline. These results do not establish performance on unseen physical
+devices. A hybrid rule-based plus Agent design is a possible future direction;
+it is not implemented.
 
 ## Next steps
 
-1. Add new fault types that the baseline rules were not written for, and keep the baseline frozen. Examples: DHT22 error values (-40 / 125 °C), jumpy readings, reset loops, a memory leak before a reset, a humidity-only fault, a fast rise that stops below the threshold. Ideally the device side designs these, since it did not write the rules.
-2. Improve the agents on the dev set only. Options: a stronger model (`gpt-4.1-mini`), or a self-check step before submitting.
-3. Final evaluation: all three methods on the held-out set, plus 3 repeated runs per agent to measure variation.
+For the Final Presentation, use the gpt-4.1-mini figures with the verification
+caveat above, distinguish the older archived report, and describe Safety as
+not fully passed. Further Agent or prompt tuning is outside this maintenance.
 
 ## How to run
 
@@ -188,5 +214,5 @@ streamlit_app.py           the web app
 scripts/run_eval.py        runs one method on a set of cases
 scripts/generate_cases.py  regenerates data/synthetic (same files every time)
 docs/tuning_log.md         every change made after looking at results
-tests/                     44 tests
+tests/                     offline regression tests
 ```
