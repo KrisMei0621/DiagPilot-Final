@@ -3,13 +3,18 @@
 Run locally:  streamlit run streamlit_app.py
 """
 import tempfile
+import hmac
 from pathlib import Path
+from types import SimpleNamespace
 
 import streamlit as st
 
 from diagpilot import agent_plan, agent_react, baseline, followup, llm
 from diagpilot.evaluate import check_evidence
-from diagpilot.parser import load_log
+from diagpilot.parser import LogTooLargeError, load_log
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+SESSION_MODEL_CALL_LIMIT = 20
 
 METHODS = {
     "Plan-and-Execute agent": "plan",
@@ -20,6 +25,8 @@ METHODS = {
 
 def read_uploaded_log(uploaded_file):
     """Save the upload to a temporary file and read it with the existing parser."""
+    if uploaded_file.size > MAX_UPLOAD_BYTES:
+        raise ValueError("Upload exceeds the 10 MB limit.")
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / Path(uploaded_file.name).name
         path.write_bytes(uploaded_file.getvalue())
@@ -37,6 +44,58 @@ def get_client():
             st.session_state.client = None
             st.warning("Could not initialize the model client. The rule baseline remains available.")
     return st.session_state.client
+
+
+class SessionCallLimitError(RuntimeError):
+    """The current browser session has reached its model-call guardrail."""
+
+
+def limit_client_for_session(client):
+    """Wrap model requests with a per-session call guardrail, not a global quota."""
+    class LimitedCompletions:
+        def create(self, **kwargs):
+            used = st.session_state.get("model_calls_used", 0)
+            if used >= SESSION_MODEL_CALL_LIMIT:
+                raise SessionCallLimitError("session model-call limit reached")
+            st.session_state.model_calls_used = used + 1
+            return client.chat.completions.create(**kwargs)
+
+    return SimpleNamespace(chat=SimpleNamespace(completions=LimitedCompletions()))
+
+
+def password_matches(configured, candidate):
+    """Compare a supplied password without timing-sensitive string equality."""
+    if not isinstance(configured, str) or not configured or not isinstance(candidate, str):
+        return False
+    return hmac.compare_digest(configured.encode("utf-8"), candidate.encode("utf-8"))
+
+
+def configured_demo_password():
+    """Read only the demo password from Streamlit Secrets; never echo it."""
+    try:
+        value = st.secrets.get("DIAGPILOT_DEMO_PASSWORD")
+    except Exception:
+        return None
+    return value if isinstance(value, str) and value else None
+
+
+def require_demo_authentication():
+    password = configured_demo_password()
+    if password is None:
+        st.error("Demo access is disabled: configure DIAGPILOT_DEMO_PASSWORD in Streamlit Secrets.")
+        return False
+    if st.session_state.get("demo_authenticated"):
+        return True
+    with st.form("demo_authentication"):
+        candidate = st.text_input("Demo password", type="password")
+        submitted = st.form_submit_button("Unlock demo")
+    if submitted:
+        if password_matches(password, candidate):
+            st.session_state.demo_authenticated = True
+            st.rerun()
+        else:
+            st.warning("Incorrect password.")
+    return False
 
 
 def run_diagnosis(method, log, client):
@@ -61,8 +120,18 @@ def start_new_log(uploaded_file):
     """A new file clears the old diagnosis and chat history."""
     try:
         log = read_uploaded_log(uploaded_file)
+    except LogTooLargeError:
+        st.error("This JSONL log exceeds the 100,000-line limit. Reduce the file and upload it again.")
+        return False
+    except ValueError as exc:
+        st.error(str(exc))
+        return False
     except Exception:
-        st.error("Could not read this upload. Check that it is a readable JSONL log and try again.")
+        st.error("Could not parse this upload. Check that it is valid UTF-8 JSONL and try again.")
+        return False
+
+    if not log.samples and not log.events:
+        st.error("No valid telemetry records were found. This file cannot be diagnosed.")
         return False
 
     st.session_state.file_id = uploaded_file.file_id
@@ -83,6 +152,7 @@ def show_fault(diagnosis):
 
 def show_evidence(log, diagnosis):
     st.subheader("Evidence")
+    st.info("A record reference existing in the log does not verify that the diagnosis explanation is correct.")
     evidence = diagnosis["evidence"]
     if not evidence:
         st.write("No evidence items cited.")
@@ -108,7 +178,8 @@ def show_actions(diagnosis):
 
 def show_result(log, result):
     if result.get("stopped_reason") not in (None, "submitted"):
-        st.warning("The agent did not finish normally: " + result["stopped_reason"])
+        st.error("The diagnosis did not complete. The fallback status is not a valid diagnosis.")
+        return
     diagnosis = result["diagnosis"]
     show_fault(diagnosis)
     show_evidence(log, diagnosis)
@@ -123,16 +194,20 @@ def ask_followup(question, client):
     result = st.session_state.result
     reply = followup.answer(log, result["diagnosis"], result["trace"],
                             st.session_state.history, question, client)
+    if reply.get("stopped_reason") != "submitted" or not reply.get("answer"):
+        return False
     # New tool results are kept so later questions can use them too
     result["trace"].extend(reply["trace"])
     st.session_state.history.append({"role": "user", "content": question})
     st.session_state.history.append({"role": "assistant", "content": reply["answer"]})
+    return True
 
 
 def ask_followup_safely(question, client):
     """Show a recoverable message when a follow-up request fails."""
     try:
-        ask_followup(question, client)
+        if not ask_followup(question, client):
+            st.error("Follow-up did not complete. Your diagnosis and existing chat history are unchanged.")
     except Exception:
         st.error("Follow-up failed. Please try again.")
 
@@ -156,7 +231,12 @@ def main():
     st.title("DiagPilot")
     st.write("Upload an ESP32-S3 telemetry log (.jsonl) and let the agent find the fault.")
 
+    if not require_demo_authentication():
+        return
+
     client = get_client()
+    if client is not None:
+        client = limit_client_for_session(client)
     method_names = list(METHODS)
     if client is None:
         st.warning("No API key found, so only the rule baseline is available.")
@@ -173,13 +253,16 @@ def main():
     st.caption(f"{len(log.samples)} samples, {len(log.events)} events, {len(log.skipped)} skipped lines.")
 
     if st.button("Diagnose", type="primary"):
-        # Do not leave an older diagnosis visible if this attempt fails.
-        st.session_state.result = None
-        st.session_state.history = []
         with st.spinner("Analyzing the log..."):
-            st.session_state.result = run_diagnosis_safely(
-                METHODS[method_name], log, client
-            )
+            candidate_result = run_diagnosis_safely(METHODS[method_name], log, client)
+        if candidate_result is not None and candidate_result.get("stopped_reason") in (None, "submitted"):
+            st.session_state.result = candidate_result
+            st.session_state.history = []
+        else:
+            if candidate_result is not None:
+                st.error("The diagnosis did not complete. The fallback status is not a valid diagnosis.")
+            if st.session_state.get("result") is not None:
+                st.info("Showing the last successful diagnosis for this uploaded log.")
 
     if st.session_state.result is None:
         return

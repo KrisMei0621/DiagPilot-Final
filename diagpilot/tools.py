@@ -88,7 +88,7 @@ def parse_logs(log: ParsedLog) -> dict:
         span_s = round((log.samples[-1]["uptime_ms"] - log.samples[0]["uptime_ms"]) / 1000, 1)
 
     return {
-        "log_name": log.name,
+        "log_id": log.model_id,
         "total_lines": log.total_lines,
         "valid_samples": len(log.samples),
         "valid_events": len(log.events),

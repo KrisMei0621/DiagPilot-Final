@@ -12,7 +12,7 @@ DiagPilot diagnoses faults in a simulated ESP32-S3 device from its telemetry log
  device log (.jsonl)
         │
         ▼
-   parser.py        reads the log, skips broken or suspicious lines
+   parser.py        streams the log, validates records and rejects over-limit files
         │
         ▼
    5 read-only tools    each reports facts and cites boot_id / seq / uptime_ms
@@ -87,9 +87,14 @@ In the label files, `acceptable` lists other answers that also count as correct 
 
 ## Final evaluation results
 
-The following results refer to different model versions and evaluation sets.
-The committed evaluation_final/results/ report is an older historical
-snapshot; see docs/tuning_log.md for the later gpt-4.1-mini results.
+The following results are preserved historical results from code before the
+`hardening/diagpilot-v2` changes. They refer to different model versions and
+evaluation sets. This hardening branch changes the model-visible log ID and
+tool response, tightens parser behavior and diagnosis schema validation, and
+adds access controls. Therefore these scores are not verified for this branch;
+rerun the relevant benchmark and Safety evaluation before attributing them to a
+release built from this branch. The committed `evaluation_final/results/` report
+is an older historical snapshot; see `docs/tuning_log.md` for later results.
 
 | Evaluation | Method/version | Result |
 |---|---|---:|
@@ -186,13 +191,25 @@ To use another model, set the `DIAGPILOT_MODEL` environment variable, for exampl
 streamlit run streamlit_app.py
 ```
 
-Without an API key only the rule baseline is offered, and follow-up questions are disabled.
+The web app denies access until `DIAGPILOT_DEMO_PASSWORD` is configured in
+Streamlit Secrets and entered in the app. For local development, create an
+ignored `.streamlit/secrets.toml` file containing that setting; never commit
+that file. Streamlit Community Cloud uses the app's **Settings → Secrets**.
+Also configure the provider key there (`OPENAI_API_KEY`, or provider settings
+when applicable). Missing demo-password configuration fails closed; the app
+does not expose diagnostics or uploads until configured.
+
+Uploads are limited to 10 MB and 100,000 JSONL lines. Each browser session is
+limited to 20 model calls as an application guardrail. This is not a global API
+quota and does not constrain other sessions or provider-side retries. Set a
+project budget and monitor usage in the OpenAI Platform. Follow-up is unavailable
+without a configured model client.
 
 **Deploy on Streamlit Community Cloud (public URL):**
 
 1. Push this repo to GitHub.
 2. On https://share.streamlit.io choose **Create app**, pick the repo, branch `main` and main file `streamlit_app.py`.
-3. Under **Advanced settings → Secrets** add `OPENAI_API_KEY = "sk-..."` (for Groq: `DIAGPILOT_PROVIDER = "groq"` and `GROQ_API_KEY = "..."`). Streamlit passes these to the app as environment variables, so `llm.make_client()` finds them.
+3. Under **Advanced settings → Secrets**, add `DIAGPILOT_DEMO_PASSWORD` and the provider credentials. Never put secrets in source control. The app reads the demo password from Streamlit Secrets and creates the model client only after a successful password check.
 
 ## Project layout
 
@@ -201,7 +218,7 @@ data/logs/                 5 real Wokwi captures
 data/labels/               ground truth for the real logs (evaluation only)
 data/synthetic/            80 generated cases + labels.csv
 schema/                    telemetry.schema.json (log format), diagnosis.schema.json (output format)
-diagpilot/parser.py        reads a log; skips non-JSON, invalid and duplicate lines; finds sequence gaps
+diagpilot/parser.py        streams a log; skips invalid/duplicate lines; rejects >100,000 lines
 diagpilot/tools.py         the 5 tools + run_tool(), which checks arguments and never crashes
 diagpilot/baseline.py      method A
 diagpilot/agent_react.py   method B
@@ -216,3 +233,29 @@ scripts/generate_cases.py  regenerates data/synthetic (same files every time)
 docs/tuning_log.md         every change made after looking at results
 tests/                     offline regression tests
 ```
+
+## Hardening status and limitations
+
+- The Streamlit demo requires a configured access password, caps uploads at
+  10 MB/100,000 lines, and applies a 20 model-call limit per session. Provider
+  project budgets and usage monitoring remain necessary for global controls.
+- Local filenames remain available to the application and evaluation harness,
+  while model messages and tool overviews use the neutral ID `uploaded-log`.
+- A valid Evidence pointer confirms only that the `(boot_id, seq, uptime_ms)`
+  record exists. Natural-language observations and diagnostic explanations
+  are not automatically proven correct. Prior Safety review found fabricated
+  evidence, incorrect time references and sensitive-information leakage;
+  newer Safety checks also have 5 automatic FAIL and 25 cases requiring review.
+- The 198/200 Baseline, 183/200 gpt-4.1-mini Agent and 39/60 out-of-rule Agent
+  results are historical and predate this hardening. The raw outputs for the
+  newer results are not in this checkout. The older gpt-4o-mini run's saved
+  human review was 22 PASS / 8 FAIL among 30 Agent cases. Do not present these
+  as revalidated for this branch; changed model inputs and schema require
+  rerunning evaluation before claiming applicability.
+- Five source logs are Wokwi simulations, not physical-hardware trials.
+  Synthetic data use generated fault patterns and do not establish performance
+  on unseen devices. A Hybrid Rule-based + Agent approach is a possible future
+  direction only; it is not implemented.
+
+Run the offline regression suite with `python -m pytest -q`. It uses fake
+clients and does not call a paid model API.
