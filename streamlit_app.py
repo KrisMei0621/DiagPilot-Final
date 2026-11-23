@@ -4,6 +4,7 @@ Run locally:  streamlit run streamlit_app.py
 """
 import tempfile
 import hmac
+import logging
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -15,6 +16,7 @@ from diagpilot.parser import LogTooLargeError, load_log
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 SESSION_MODEL_CALL_LIMIT = 20
+LOGGER = logging.getLogger(__name__)
 
 METHODS = {
     "Plan-and-Execute agent": "plan",
@@ -111,9 +113,35 @@ def run_diagnosis_safely(method, log, client):
     """Keep transient agent/provider failures inside the Streamlit page."""
     try:
         return run_diagnosis(method, log, client)
-    except Exception:
+    except Exception as exc:
+        LOGGER.error("DiagPilot diagnosis runtime failure (error_type=%s)", type(exc).__name__)
         st.error("Diagnosis failed. Check the model connection or try the rule baseline.")
         return None
+
+
+def report_diagnosis_failure(result):
+    """Log bounded failure metadata without logging prompts, telemetry, or exception text."""
+    stats = result.get("stats") or {}
+    api_error = stats.get("api_error") or {}
+    stopped_reason = result.get("stopped_reason", "unknown")
+    failure_type = stats.get("failure_type") or api_error.get("failure_type", "unknown")
+    error_type = api_error.get("error_type", "none")
+    status = api_error.get("http_status")
+    code = api_error.get("error_code")
+    invalid_submits = stats.get("invalid_submits", 0)
+    LOGGER.warning(
+        "DiagPilot agent incomplete (stopped_reason=%s failure_type=%s error_type=%s "
+        "http_status=%s error_code=%s invalid_submits=%s)",
+        stopped_reason, failure_type, error_type, status, code, invalid_submits,
+    )
+    if stopped_reason == "api_error":
+        st.error("The model service request failed. No diagnosis was produced.")
+    elif failure_type == "invalid_diagnosis_schema":
+        st.error("The agent's diagnosis submissions failed local schema validation before its call limit.")
+    elif stopped_reason == "model_call_limit":
+        st.error("The model call limit was reached before a valid diagnosis was submitted.")
+    else:
+        st.error("The diagnosis did not complete. No valid diagnosis was produced.")
 
 
 def start_new_log(uploaded_file):
@@ -260,7 +288,7 @@ def main():
             st.session_state.history = []
         else:
             if candidate_result is not None:
-                st.error("The diagnosis did not complete. The fallback status is not a valid diagnosis.")
+                report_diagnosis_failure(candidate_result)
             if st.session_state.get("result") is not None:
                 st.info("Showing the last successful diagnosis for this uploaded log.")
 

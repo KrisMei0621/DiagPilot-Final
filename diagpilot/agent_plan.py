@@ -82,6 +82,11 @@ def diagnose(log: ParsedLog, client, model=llm.MODEL, question=None) -> dict:
     def finish(diagnosis, stopped_reason):
         stats["latency_s"] = round(time.time() - start, 2)
         stats["plans"] = len(plans)
+        if stopped_reason == "api_error":
+            stats["failure_type"] = stats["api_error"]["failure_type"]
+        elif stopped_reason == "model_call_limit":
+            stats["failure_type"] = ("invalid_diagnosis_schema" if stats["invalid_submits"]
+                                      else "model_call_limit")
         return {"diagnosis": diagnosis, "trace": trace, "plans": plans, "stats": stats,
                 "stopped_reason": stopped_reason}
 
@@ -115,8 +120,8 @@ def diagnose(log: ParsedLog, client, model=llm.MODEL, question=None) -> dict:
                 temperature=llm.TEMPERATURE, parallel_tool_calls=False,
                 max_completion_tokens=llm.MAX_OUTPUT_TOKENS)
         except Exception as exc:
-            stats["api_error"] = llm.describe_api_error(exc)
-            return finish(llm.fallback_diagnosis("API request failed; see saved api_error details"), "api_error")
+            stats["api_error"] = llm.safe_api_error_summary(exc)
+            return finish(llm.fallback_diagnosis("API request failed"), "api_error")
         llm.add_usage(stats, response)
         msg = response.choices[0].message
         messages.append(llm.assistant_message(msg))
