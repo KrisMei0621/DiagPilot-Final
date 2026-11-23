@@ -35,6 +35,13 @@
       "maxItems": 5
     }
   },
+  "allOf": [
+    {
+      "if": {"properties": {"category": {"const": "sensor_fault"}}, "required": ["category"]},
+      "then": {"properties": {"subtype": {"enum": ["dropout", "stuck"]}}},
+      "else": {"properties": {"subtype": {"type": "null"}}}
+    }
+  ],
   "required": ["category", "subtype", "confidence", "summary", "evidence", "next_checks"],
   "additionalProperties": false
 }

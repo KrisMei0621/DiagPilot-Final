@@ -7,7 +7,7 @@ import json
 import time
 
 from diagpilot import llm
-from diagpilot.parser import ParsedLog
+from diagpilot.parser import ParsedLog, redact_log_filename
 from diagpilot.tools import run_tool
 
 SYSTEM_PROMPT = f"""You are DiagPilot. You diagnose faults in a simulated ESP32-S3 device from its telemetry log.
@@ -24,7 +24,7 @@ def diagnose(log: ParsedLog, client, model=llm.MODEL, question=None) -> dict:
     question = question or "Diagnose the device from its telemetry."
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"{question}\nLog id: {log.name}"},
+        {"role": "user", "content": f"{redact_log_filename(question, log)}\nLog id: {log.model_id}"},
     ]
     tools = llm.tool_specs()
     trace = []

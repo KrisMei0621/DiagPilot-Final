@@ -60,7 +60,7 @@ def test_baseline_runs_offline_with_neutral_log_name():
     output = run_one("baseline", "plan", task, None)
     assert output["stats"]["model_calls"] == 0
     overview = next(item["result"] for item in output["trace"] if item["tool"] == "parse_logs")
-    assert overview["log_name"] == "t001"
+    assert overview["log_id"] == "uploaded-log"
 
 
 def test_reliability_summary_marks_changed_answers(tmp_path):

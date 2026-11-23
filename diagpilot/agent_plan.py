@@ -13,7 +13,7 @@ import time
 from jsonschema import Draft202012Validator
 
 from diagpilot import llm
-from diagpilot.parser import ParsedLog
+from diagpilot.parser import ParsedLog, redact_log_filename
 from diagpilot.tools import TOOLS, run_tool
 
 MAX_PLANS = 2  # the first plan + one follow-up
@@ -72,7 +72,7 @@ def diagnose(log: ParsedLog, client, model=llm.MODEL, question=None) -> dict:
     question = question or "Diagnose the device from its telemetry."
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"{question}\nLog id: {log.name}. Start with your plan."},
+        {"role": "user", "content": f"{redact_log_filename(question, log)}\nLog id: {log.model_id}. Start with your plan."},
     ]
     trace = []
     plans = []  # each plan as submitted, for the report

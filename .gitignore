@@ -21,6 +21,7 @@ ENV/
 !.env.example
 .secrets/
 secrets/
+.streamlit/secrets.toml
 credentials/
 secrets.*
 *.secret

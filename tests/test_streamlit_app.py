@@ -46,13 +46,14 @@ def test_successful_new_upload_resets_diagnosis_and_chat(monkeypatch):
         history=[{"role": "user", "content": "old question"}],
     )
     monkeypatch.setattr(app, "st", SimpleNamespace(session_state=state))
-    monkeypatch.setattr(app, "read_uploaded_log", lambda _upload: "new log")
+    new_log = SimpleNamespace(samples=[{}], events=[])
+    monkeypatch.setattr(app, "read_uploaded_log", lambda _upload: new_log)
 
     ok = app.start_new_log(SimpleNamespace(file_id="new", name="new.jsonl"))
 
     assert ok
     assert state.file_id == "new"
-    assert state.log == "new log"
+    assert state.log is new_log
     assert state.result is None
     assert state.history == []
 
